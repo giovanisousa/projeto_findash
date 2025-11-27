@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Administrativo | FinDash</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- SweetAlert2 para alertas bonitos -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <!-- Container Principal -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                <h2>FinDash</h2>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-page="relatorios">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Relatórios</span>
+                </a>
+                <a href="#" class="nav-item" data-page="usuarios">
+                    <i class="fas fa-users"></i>
+                    <span>Usuários</span>
+                </a>
+                <a href="#" class="nav-item" data-page="financas">
+                    <i class="fas fa-wallet"></i>
+                    <span>Finanças</span>
+                </a>
+                <a href="#" class="nav-item" data-page="produtos">
+                    <i class="fas fa-box"></i>
+                    <span>Produtos</span>
+                </a>
+                <a href="#" class="nav-item" data-page="configuracoes">
+                    <i class="fas fa-cog"></i>
+                    <span>Configurações</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-details">
+                        <p class="user-name">Giovani Admin</p>
+                        <p class="user-role">Administrador</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Área de Conteúdo -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="content-header">
+                <div class="header-left">
+                    <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div>
+                        <h1>Dashboard</h1>
+                        <p class="breadcrumb">Home / Dashboard</p>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Buscar...">
+                    </div>
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </button>
+                    <button class="refresh-btn" onclick="refreshDashboard()" title="Atualizar Dados">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Cards de Estatísticas -->
+            <section class="stats-cards">
+                <div class="stat-card card-blue">
+                    <div class="stat-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Receita Total</h3>
+                        <p class="stat-value">R$ 125.430</p>
+                        <span class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i> 12.5%
+                        </span>
+                    </div>
+                </div>
+
+                <div class="stat-card card-green">
+                    <div class="stat-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Vendas</h3>
+                        <p class="stat-value">1.245</p>
+                        <span class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i> 8.2%
+                        </span>
+                    </div>
+                </div>
+
+                <div class="stat-card card-orange">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Usuários Ativos</h3>
+                        <p class="stat-value">3.842</p>
+                        <span class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i> 5.7%
+                        </span>
+                    </div>
+                </div>
+
+                <div class="stat-card card-red">
+                    <div class="stat-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Pendências</h3>
+                        <p class="stat-value">23</p>
+                        <span class="stat-change negative">
+                            <i class="fas fa-arrow-down"></i> 3.1%
+                        </span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Gráficos -->
+            <section class="charts-section">
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3>Vendas Mensais</h3>
+                        <select class="chart-filter">
+                            <option>Últimos 6 meses</option>
+                            <option>Último ano</option>
+                        </select>
+                    </div>
+                    <canvas id="salesChart"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3>Distribuição por Categoria</h3>
+                        <select class="chart-filter">
+                            <option>Este mês</option>
+                            <option>Este ano</option>
+                        </select>
+                    </div>
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Tabela de Dados -->
+            <section class="table-section">
+                <div class="table-header">
+                    <h3>Últimas Transações</h3>
+                    <button class="btn-primary">
+                        <i class="fas fa-plus"></i> Nova Transação
+                    </button>
+                </div>
+                
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Cliente</th>
+                                <th>Produto</th>
+                                <th>Data</th>
+                                <th>Valor</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#1234</td>
+                                <td>
+                                    <div class="customer-info">
+                                        <div class="customer-avatar">JD</div>
+                                        <span>João da Silva</span>
+                                    </div>
+                                </td>
+                                <td>Produto Premium</td>
+                                <td>27/11/2025</td>
+                                <td class="price">R$ 1.250,00</td>
+                                <td><span class="status-badge status-success">Concluído</span></td>
+                                <td>
+                                    <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#1235</td>
+                                <td>
+                                    <div class="customer-info">
+                                        <div class="customer-avatar">MS</div>
+                                        <span>Maria Santos</span>
+                                    </div>
+                                </td>
+                                <td>Serviço Básico</td>
+                                <td>26/11/2025</td>
+                                <td class="price">R$ 450,00</td>
+                                <td><span class="status-badge status-pending">Pendente</span></td>
+                                <td>
+                                    <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#1236</td>
+                                <td>
+                                    <div class="customer-info">
+                                        <div class="customer-avatar">PC</div>
+                                        <span>Pedro Costa</span>
+                                    </div>
+                                </td>
+                                <td>Produto Standard</td>
+                                <td>25/11/2025</td>
+                                <td class="price">R$ 890,00</td>
+                                <td><span class="status-badge status-success">Concluído</span></td>
+                                <td>
+                                    <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#1237</td>
+                                <td>
+                                    <div class="customer-info">
+                                        <div class="customer-avatar">AL</div>
+                                        <span>Ana Lima</span>
+                                    </div>
+                                </td>
+                                <td>Consultoria</td>
+                                <td>24/11/2025</td>
+                                <td class="price">R$ 2.100,00</td>
+                                <td><span class="status-badge status-processing">Processando</span></td>
+                                <td>
+                                    <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#1238</td>
+                                <td>
+                                    <div class="customer-info">
+                                        <div class="customer-avatar">RF</div>
+                                        <span>Ricardo Ferreira</span>
+                                    </div>
+                                </td>
+                                <td>Produto Premium</td>
+                                <td>23/11/2025</td>
+                                <td class="price">R$ 1.350,00</td>
+                                <td><span class="status-badge status-cancelled">Cancelado</span></td>
+                                <td>
+                                    <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
